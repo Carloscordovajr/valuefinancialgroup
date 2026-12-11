@@ -1327,16 +1327,6 @@ h3 { font-size: clamp(20px, 2.4vw, 26px); }
   color: var(--gold-600);
 }
 
-/* ---------- Compliance note ---------- */
-.compliance-note {
-  max-width: 760px;
-  margin-inline: auto;
-  text-align: center;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--gray-500);
-}
-
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
