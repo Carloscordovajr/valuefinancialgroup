@@ -1182,6 +1182,161 @@ h3 { font-size: clamp(20px, 2.4vw, 26px); }
 }
 .legal-content strong { color: var(--navy-900); }
 
+/* ---------- Career path stages ---------- */
+.stage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+@media (min-width: 1024px) {
+  .stage-grid { flex-direction: row; align-items: stretch; }
+}
+.stage-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  color: var(--gold-500);
+}
+.stage-arrow svg { width: 22px; height: 22px; transform: rotate(90deg); }
+@media (min-width: 1024px) {
+  .stage-arrow { padding: 0 6px; }
+  .stage-arrow svg { transform: none; }
+}
+.stage-card {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.stage-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gray-300); }
+.stage-card.is-final { border-color: var(--gold-500); box-shadow: var(--shadow-md); }
+.stage-num {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 10px;
+}
+.stage-card h3 { font-size: 20px; margin-bottom: 18px; }
+.stage-comp {
+  margin-bottom: 22px;
+}
+.stage-comp-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--navy-900);
+}
+.stage-comp-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+.stage-meter {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.stage-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-700));
+  border-radius: 100px;
+}
+.stage-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid var(--gray-200);
+}
+@media (min-width: 480px) and (max-width: 1023px) {
+  .stage-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1280px) {
+  .stage-cols { grid-template-columns: 1fr 1fr; }
+}
+.stage-col h4 {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.stage-col-bring h4 { color: var(--gold-700); }
+.stage-col-pay h4 { color: var(--gray-500); }
+.stage-col ul { display: flex; flex-direction: column; gap: 10px; }
+.stage-col li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gray-600);
+}
+.stage-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.stage-col-bring li::before { background: var(--gold-500); }
+.stage-col-pay li::before { background: var(--gray-300); }
+.stage-insight {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gray-200);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--gray-600);
+}
+.stage-insight strong { color: var(--navy-900); }
+
+/* ---------- Checklist ---------- */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 680px;
+  margin-inline: auto;
+}
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--gray-700);
+}
+.checklist li svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--gold-600);
+}
+
+/* ---------- Compliance note ---------- */
+.compliance-note {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--gray-500);
+}
+
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
