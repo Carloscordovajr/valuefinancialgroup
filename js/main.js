@@ -41,6 +41,52 @@
     });
   }
 
+  /* ---------- Nav dropdown (desktop) ---------- */
+  var navDropdowns = document.querySelectorAll(".nav-dropdown");
+  function closeNavDropdowns() {
+    navDropdowns.forEach(function (d) {
+      d.classList.remove("is-open");
+      d.querySelector(".nav-dropdown-trigger").setAttribute("aria-expanded", "false");
+    });
+  }
+  navDropdowns.forEach(function (dropdown) {
+    var trigger = dropdown.querySelector(".nav-dropdown-trigger");
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = dropdown.classList.contains("is-open");
+      closeNavDropdowns();
+      if (!isOpen) {
+        dropdown.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  if (navDropdowns.length) {
+    document.addEventListener("click", closeNavDropdowns);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNavDropdowns();
+    });
+  }
+
+  /* ---------- Mobile nav dropdown (Loan Options) ---------- */
+  var mobileNavGroups = document.querySelectorAll(".mobile-nav-group");
+  mobileNavGroups.forEach(function (group) {
+    var toggle = group.querySelector(".mobile-nav-toggle");
+    var submenu = group.querySelector(".mobile-nav-submenu");
+    toggle.addEventListener("click", function () {
+      var isOpen = group.classList.contains("is-open");
+      if (isOpen) {
+        group.classList.remove("is-open");
+        submenu.style.maxHeight = null;
+        toggle.setAttribute("aria-expanded", "false");
+      } else {
+        group.classList.add("is-open");
+        submenu.style.maxHeight = submenu.scrollHeight + "px";
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealEls.length) {
