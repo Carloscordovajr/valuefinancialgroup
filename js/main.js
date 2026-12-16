@@ -257,4 +257,38 @@
     }
     window.addEventListener("resize", lenderMeasure);
   }
+
+  /* ---------- Testimonial carousel ---------- */
+  var testimonialCarousel = document.querySelector(".testimonial-carousel");
+  if (testimonialCarousel) {
+    var tSlides = testimonialCarousel.querySelectorAll(".testimonial-slide");
+    var tDots = testimonialCarousel.querySelectorAll(".testimonial-dot");
+    var tPrev = testimonialCarousel.querySelector("[data-prev]");
+    var tNext = testimonialCarousel.querySelector("[data-next]");
+    var tIndex = 0;
+    var tTimer = null;
+
+    function tGoTo(i) {
+      tIndex = (i + tSlides.length) % tSlides.length;
+      tSlides.forEach(function (s, idx) { s.classList.toggle("is-active", idx === tIndex); });
+      tDots.forEach(function (d, idx) { d.classList.toggle("is-active", idx === tIndex); });
+    }
+    function tNextSlide() { tGoTo(tIndex + 1); }
+    function tPrevSlide() { tGoTo(tIndex - 1); }
+    function tStart() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      tTimer = setInterval(tNextSlide, 7000);
+    }
+    function tStop() { clearInterval(tTimer); }
+
+    if (tPrev) tPrev.addEventListener("click", function () { tPrevSlide(); tStop(); tStart(); });
+    if (tNext) tNext.addEventListener("click", function () { tNextSlide(); tStop(); tStart(); });
+    tDots.forEach(function (d, idx) {
+      d.addEventListener("click", function () { tGoTo(idx); tStop(); tStart(); });
+    });
+    testimonialCarousel.addEventListener("mouseenter", tStop);
+    testimonialCarousel.addEventListener("mouseleave", tStart);
+
+    tStart();
+  }
 })();
