@@ -1430,6 +1430,43 @@ h3 { font-size: clamp(20px, 2.4vw, 26px); }
 }
 .stage-insight strong { color: var(--navy-900); }
 
+/* ---------- Client success story cards ---------- */
+.case-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 40px 32px;
+}
+.case-card-head { margin-bottom: 28px; }
+.case-card h3 { margin-top: 12px; font-size: 22px; }
+.case-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .case-sections { grid-template-columns: repeat(2, 1fr); }
+}
+.case-section h4 {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+  margin-bottom: 10px;
+}
+.case-section p {
+  color: var(--gray-600);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .sr-only {
   position: absolute;
   width: 1px; height: 1px;
