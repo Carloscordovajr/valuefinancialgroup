@@ -27,7 +27,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MortgageBroker",
+  "@type": ["FinancialService", "MortgageBroker"],
   "@id": "https://myvaluefinancial.com/#business",
   "name": "Value Financial Group",
   "description": "Arizona mortgage brokerage based in Gilbert, comparing 20+ wholesale lenders for homebuyers and investors across Phoenix and the greater Phoenix metro.",
@@ -101,6 +101,26 @@
       "@type": "Question",
       "name": "How do I get started?",
       "acceptedAnswer": { "@type": "Answer", "text": "You can apply online in about 5 minutes, or schedule a consultation and we'll walk through your goals and financing options together before you apply." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://myvaluefinancial.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Serving Phoenix, AZ",
+      "item": "https://myvaluefinancial.com/phoenix-az-mortgage-broker.html"
     }
   ]
 }
