@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  /* ---------- Analytics event tracking (GTM/dataLayer) ---------- */
+  function trackEvent(eventName, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+  }
+
   /* ---------- Sticky header state ---------- */
   var header = document.querySelector(".site-header");
   function onScroll() {
@@ -168,6 +174,7 @@
               success.setAttribute("tabindex", "-1");
               success.focus();
             }
+            trackEvent("form_submit", { form_id: config.formId });
           } else {
             return response.json().then(function (data) {
               var message =
@@ -291,4 +298,18 @@
 
     tStart();
   }
+
+  /* ---------- Phone, email & booking click tracking ---------- */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="squareup.com/appointments"]');
+    if (!link) return;
+    var href = link.getAttribute("href");
+    if (href.indexOf("squareup.com/appointments") !== -1) {
+      trackEvent("booking_click", { link_url: href });
+    } else if (href.indexOf("tel:") === 0) {
+      trackEvent("phone_click", { link_url: href });
+    } else if (href.indexOf("mailto:") === 0) {
+      trackEvent("email_click", { link_url: href });
+    }
+  });
 })();
